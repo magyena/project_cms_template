@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login CMS Administrasi RT</title>
+    <link rel="stylesheet" href="/static/assets/cms.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<link rel="icon" type="image/png" href="/static/logo/icon.png">
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo">
+                    <img src="/static/logo/icon.png" alt="Logo">
+                </div>
+                <h1>CMS RT Digital</h1>
+                <p>Silakan login untuk mengelola data warga</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username / Email</label>
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="username" autocomplete="off" placeholder="Masukkan username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" autocomplete="new-password" placeholder="Masukkan password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">
+                    Masuk Sekarang <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div id="alertBox" class="alert hidden">
+                    <span id="alertText"></span>
+                </div>
+
+                <div class="attempt-box hidden" id="attemptBox">
+                    <div class="attempt-text">
+                        Percobaan login: <span id="attemptCount">0</span>/3
+                    </div>
+                    <div class="attempt-bar">
+                        <div id="attemptProgress"></div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="login-footer">
+                <p>&copy; 2026 Administrasi RT Digital</p>
+            </div>
+        </div>
+    </div>
+
+<style>
+.alert {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+.alert.error {
+    background: #fdecea;
+    color: #e74c3c;
+}
+.alert.success {
+    background: #eafaf1;
+    color: #2ecc71;
+}
+.hidden {
+    display: none;
+}
+.attempt-box {
+    margin-top: 12px;
+}
+.attempt-text {
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #555;
+}
+.attempt-bar {
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+#attemptProgress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f39c12, #e74c3c);
+    transition: 0.3s;
+}
+.shake {
+    animation: shake 0.3s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+</style>
+
+<script>
+const form = document.getElementById("loginForm");
+const alertBox = document.getElementById("alertBox");
+const alertText = document.getElementById("alertText");
+const attemptBox = document.getElementById("attemptBox");
+const attemptCount = document.getElementById("attemptCount");
+const attemptProgress = document.getElementById("attemptProgress");
+const loginBtn = document.getElementById("loginBtn");
+
+function showAlert(message, type = "error") {
+    alertBox.classList.remove("hidden", "error", "success");
+    alertBox.classList.add(type);
+    alertText.innerText = message;
+}
+
+function extractAttempts(message) {
+    const match = message.match(/\((\d+)\/(\d+)\)/);
+    if (match) {
+        return {
+            current: parseInt(match[1]),
+            max: parseInt(match[2])
+        };
+    }
+    return null;
+}
+
+(function checkLoginStatus() {
+    fetch("/api/me", {
+        credentials: "include"
+    })
+    .then(res => {
+        if (res.ok) {
+            window.location.href = "/dashboard";
+        }
+    })
+    .catch(() => {});
+})();
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    loginBtn.disabled = true;
+    showAlert("Loading...", "success");
+
+    const formData = new FormData(form);
+
+    try {
+        const res = await fetch("/api/login", {
+            method: "POST",
+            body: formData,
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            localStorage.setItem("token", data.access_token);
+            showAlert("Login berhasil, mengalihkan...", "success");
+
+            setTimeout(() => {
+                window.location.href = "/dashboard";
+            }, 1000);
+
+        } else {
+            showAlert(data.message || "Login gagal", "error");
+
+            form.classList.add("shake");
+            setTimeout(() => form.classList.remove("shake"), 300);
+
+            const attempts = extractAttempts(data.message);
+
+            if (attempts) {
+                attemptBox.classList.remove("hidden");
+                attemptCount.innerText = attempts.current;
+
+                const percent = (attempts.current / attempts.max) * 100;
+                attemptProgress.style.width = percent + "%";
+
+                if (attempts.current == 2) {
+                    attemptProgress.style.background = "#e67e22";
+                }
+                if (attempts.current >= 3) {
+                    attemptProgress.style.background = "#e74c3c";
+                }
+            }
+        }
+
+    } catch (err) {
+        showAlert("Server error, coba lagi nanti", "error");
+    }
+
+    loginBtn.disabled = false;
+});
+</script>
+
+</body>
+</html>

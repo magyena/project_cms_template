@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Akun</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="/static/assets/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/static/logo/icon.png">
+<style>
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #e5e7eb;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.hidden {
+  display: none;
+}
+
+.dropdown-header {
+  padding: 12px;
+}
+
+.dropdown-header strong {
+  display: block;
+}
+
+.dropdown-header small {
+  color: #6b7280;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #eee;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item.danger {
+  color: #ef4444;
+}
+
+.table {
+  margin-top: 20px;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table td, .table th {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.btn-primary {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-popup {
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+  <div class="top">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="/static/logo/icon.png">
+      </div>
+    </div>
+
+    <a href="/dashboard" style="text-decoration: none; color: inherit;">
+      <div class="menu">
+        <div class="menu-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="/warga" style="text-decoration: none; color: inherit;">
+      <div class="menu-item">
+        <i data-lucide="users"></i>
+        <span>Warga</span>
+      </div>
+    </a>
+
+    <div class="menu-item">
+      <i data-lucide="wallet"></i>
+      <span>Iuran</span>
+    </div>
+
+    <div class="menu-item">
+      <i data-lucide="file-text"></i>
+      <span>Laporan</span>
+    </div>
+  </div>
+
+  <hr style="border: none; border-top: 1px solid #ddd; margin: 15px 0;">
+
+  <a href="/akun" style="text-decoration: none; color: inherit;">
+    <div class="menu-item active">
+      <i data-lucide="user"></i>
+      <span>Akun</span>
+    </div>
+  </a>
+
+  <div class="sidebar-footer">
+    <span>RT Digital 2026</span>
+  </div>
+</aside>
+
+<main class="main">
+
+<div class="header">
+  <div class="header-left">
+    <button id="toggleSidebar" class="toggle-btn">
+      <i data-lucide="menu"></i>
+    </button>
+    <h2 class="page-title">Akun</h2>
+  </div>
+
+  <div class="header-right">
+    <button class="icon-btn">
+      <i data-lucide="bell"></i>
+    </button>
+
+    <div class="user-menu">
+      <img src="https://i.pravatar.cc/40" class="avatar" onclick="toggleMenu()">
+
+      <div id="dropdown" class="dropdown hidden">
+        <div class="dropdown-header">
+          <strong>{{ user.username }}</strong>
+          <small>{{user.email}}</small>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <button onclick="logout()" class="dropdown-item danger">
+          <i data-lucide="log-out"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hero" style="background: linear-gradient(135deg,#1b4332,#2d6a4f); color:white;">
+  <h2>Manajemen Akun</h2>
+  <p>Kelola akun pengguna </p>
+</div>
+
+<div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+  <h3>Daftar Akun</h3>
+  <button class="btn-primary" onclick="toggleForm()">
+    <i data-lucide="user-plus"></i>
+    Tambah Akun
+  </button>
+</div>
+<div class="table">
+  <table>
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+         <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="userTable">
+      <!-- data dari API masuk sini -->
+    </tbody>
+  </table>
+</div>
+<div id="overlay" class="overlay hidden" onclick="toggleForm()"></div>
+
+<div id="formBox" class="form-popup hidden">
+  <h3>Tambah Akun</h3>
+
+  <form style="display:flex; flex-direction:column; gap:15px; margin-top:15px;">
+    <div>
+      <label>Username</label>
+      <input type="text" name="username" autocomplete="off" placeholder="Masukkan username" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;">
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input type="password" name="password" autocomplete="new-password" placeholder="Masukkan password" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;">
+    </div>
+
+    <button type="submit" class="btn-primary">
+      <i data-lucide="save"></i>
+      Simpan
+    </button>
+  </form>
+</div>
+
+<div id="notif" class="notif"></div>
+<div id="confirmBox" class="confirm-box">
+  <div class="confirm-content">
+    <h3>Konfirmasi</h3>
+    <p id="confirmText">Yakin mau hapus?</p>
+
+    <div class="confirm-actions">
+      <button onclick="closeConfirm()" class="btn-cancel">Batal</button>
+      <button id="confirmDeleteBtn" class="btn-delete-modal">Hapus</button>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+
+<script src="/static/assets/js/index.js"></script>
+<script>
+lucide.createIcons();
+
+function toggleForm() {
+  document.getElementById("formBox").classList.toggle("hidden");
+}
+
+(async function () {
+  const res = await fetch("/api/me", { credentials: "include" });
+  if (!res.ok) {
+    window.location.href = "/cms";
+  }
+})();
+
+function toggleMenu() {
+  document.getElementById("dropdown").classList.toggle("hidden");
+}
+
+document.addEventListener("click", function (e) {
+  const menu = document.querySelector(".user-menu");
+  if (!menu.contains(e.target)) {
+    document.getElementById("dropdown").classList.add("hidden");
+  }
+});
+
+async function logout() {
+  await fetch("/api/logout", {
+    method: "POST",
+    credentials: "include"
+  });
+  window.location.href = "/cms";
+}
+
+const form = document.querySelector("#formBox form");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  try {
+    const res = await fetch("/api/register", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    showNotif(data.message, res.ok ? "success" : "error");
+
+    if (res.ok) {
+      form.reset();
+      toggleForm();
+      loadUsers();
+    }
+
+  } catch (err) {
+    showNotif("Terjadi kesalahan server", "error");
+  }
+});
+
+function showNotif(message, type) {
+  const notif = document.getElementById("notif");
+
+  notif.textContent = message;
+  notif.classList.remove("success", "error");
+  notif.classList.add("show");
+
+  if (type === "success") {
+    notif.classList.add("success");
+  } else {
+    notif.classList.add("error");
+  }
+
+  setTimeout(() => {
+    notif.classList.remove("show");
+  }, 3000);
+}
+async function loadUsers() {
+  try {
+    const res = await fetch("/api/users", {
+      credentials: "include"
+    });
+
+    if (!res.ok) throw new Error();
+
+    const data = await res.json();
+
+    const table = document.getElementById("userTable");
+    table.innerHTML = "";
+
+    data.forEach(user => {
+      const status = user.is_blocked
+        ? `<span class="badge blocked"><i data-lucide="lock"></i> Diblokir</span>`
+        : `<span class="badge active"><i data-lucide="check-circle"></i> Aktif</span>`;
+
+      const actionBtn = user.is_blocked
+        ? `<button class="btn-activate" onclick="activateUser('${user.username}')">
+            <i data-lucide="unlock"></i>
+            Aktifkan
+           </button>`
+        : "";
+
+      const row = `
+        <tr>
+          <td>${user.username}</td>
+          <td>${user.email || '-'}</td>
+          <td>${user.role}</td>
+          <td>
+            <div class="action-wrap">
+              ${status}
+              ${actionBtn}
+              <button class="btn-delete" onclick="deleteUser('${user.username}')">
+                <i data-lucide="trash-2"></i>
+                Hapus
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+      table.innerHTML += row;
+    });
+
+    lucide.createIcons();
+
+  } catch (err) {
+    showNotif("Gagal load data user", "error");
+  }
+}
+
+loadUsers();
+
+let selectedUser = null;
+
+function deleteUser(username) {
+  selectedUser = username;
+  document.getElementById("confirmText").textContent = `Hapus user ${username}?`;
+  document.getElementById("confirmBox").classList.add("show");
+}
+
+function closeConfirm() {
+  document.getElementById("confirmBox").classList.remove("show");
+}
+
+document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+  if (!selectedUser) return;
+
+  try {
+    const res = await fetch(`/api/users/${selectedUser}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    showNotif(data.message, res.ok ? "success" : "error");
+
+    if (res.ok) {
+      loadUsers();
+    }
+
+  } catch (err) {
+    showNotif("Gagal menghapus user", "error");
+  }
+
+  closeConfirm();
+});
+
+async function activateUser(username) {
+  try {
+    const res = await fetch(`/api/users/${username}/activate`, {
+      method: "PUT",
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    showNotif(data.message, res.ok ? "success" : "error");
+
+    if (res.ok) {
+      loadUsers();
+    }
+
+  } catch (err) {
+    showNotif("Gagal mengaktifkan user", "error");
+  }
+}
+</script>
+
+</body>
+</html>

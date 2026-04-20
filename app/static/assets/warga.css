@@ -1,0 +1,238 @@
+
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 380px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  z-index: 999;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.side-panel.active {
+  right: 0;
+}
+
+.side-panel.edit {
+  right: -420px;
+  width: 420px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.member-card {
+  display: flex;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.member-name {
+  font-weight: 600;
+}
+
+.member-sub {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.role-tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.role-tag.kepala { background: #bbf7d0; }
+.role-tag.istri { background: #fde68a; }
+.role-tag.anak { background: #c7d2fe; }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form input, .form select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.save-btn {
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  background: #16a34a;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #15803d;
+}
+
+.side-panel.edit.active {
+  right: 0;
+}
+.btn-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #eef2ff;
+  color: #4338ca;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-detail:hover {
+  background: #c7d2fe;
+}
+.modern-form {
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f9fafb;
+  transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6366f1;
+  background: #fff;
+  outline: none;
+}
+
+.save-btn {
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  background: linear-gradient(135deg, #25552e, #25552e);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.side-panel.edit {
+  border-left: 1px solid #eee;
+}
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* tombol dasar */
+.page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* hover */
+.page-btn:hover {
+  background: #e0e7ff;
+  color: #4338ca;
+  transform: translateY(-2px);
+}
+
+/* active page */
+.page-btn.active {
+  background: linear-gradient(135deg, #588157, #a3b18a);
+  color: white;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* efek klik */
+.page-btn:active {
+  transform: scale(0.95);
+}
+
+/* tombol next prev (kalau nanti dipakai) */
+.page-btn.nav {
+  font-weight: 600;
+  background: #e5e7eb;
+}
+
+/* disable */
+.page-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* animasi muncul */
+.pagination {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

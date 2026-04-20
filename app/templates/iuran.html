@@ -1,0 +1,713 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Iuran</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="/static/assets/style.css">
+<link rel="stylesheet" href="/static/assets/warga.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/static/logo/icon.png">
+<style>
+.grid-2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-left h2 {
+  margin-top: 5px;
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--primary);
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.activity-item i {
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #e5e7eb;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.hidden {
+  display: none;
+}
+
+.dropdown-header {
+  padding: 12px;
+}
+
+.dropdown-header strong {
+  display: block;
+}
+
+.dropdown-header small {
+  color: #6b7280;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #eee;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item.danger {
+  color: #ef4444;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.filter-box {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-box select {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.warga {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.warga img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.action-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn button {
+  border: none;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.badge {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #e5e7eb;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.hidden {
+  display: none;
+}
+
+.dropdown-header {
+  padding: 12px;
+}
+
+.dropdown-header strong {
+  display: block;
+}
+
+.dropdown-header small {
+  color: #6b7280;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #eee;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item.danger {
+  color: #ef4444;
+}
+.table-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.search-box {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modern-table th {
+  text-align: left;
+  padding: 12px;
+  background: #f9fafb;
+  font-weight: 600;
+  color: #555;
+}
+
+.modern-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.modern-table tr:hover {
+  background: #f8fafc;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge.kepala { background: #e0f2fe; color: #0369a1; }
+.badge.istri { background: #fce7f3; color: #be185d; }
+.badge.anak { background: #ecfdf5; color: #047857; }
+
+.action-btn {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.action-btn button {
+  border: none;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.action-btn button:hover {
+  background: #e2e8f0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+
+  <div class="top">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="/static/logo/icon.png">
+      </div>
+    </div>
+    <a href="/dashboard" style="text-decoration: none; color: inherit;">
+    <div class="menu">
+      <div class="menu-item ">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </div>
+    </div>
+    </a>
+
+    <a href="/warga" style="text-decoration: none; color: inherit;">
+      <div class="menu-item ">
+        <i data-lucide="users"></i>
+        <span>Warga</span>
+      </div>
+    </a>
+ <a href="/iuran" style="text-decoration: none; color: inherit;">
+    <div class="menu-item active">
+      <i data-lucide="wallet"></i>
+      <span>Iuran</span>
+    </div>
+</a>
+    <div class="menu-item">
+      <i data-lucide="file-text"></i>
+      <span>Laporan</span>
+    </div>
+  </div>
+
+  <hr style="border: none; border-top: 1px solid #ddd; margin: 15px 0;">
+
+<a href="/akun" style="text-decoration: none; color: inherit;">
+  <div class="menu-item">
+    <i data-lucide="user"></i>
+    <span>Akun</span>
+  </div>
+</a>
+
+<div class="sidebar-footer">
+  <span>RT Digital 2026</span>
+</div>
+
+</aside>
+
+<main class="main">
+
+<div class="header">
+
+  <div class="header-left">
+    <button id="toggleSidebar" class="toggle-btn">
+      <i data-lucide="menu"></i>
+    </button>
+    <h2 class="page-title">Data Iuran</h2>
+  </div>
+
+  <div class="header-right">
+    <button class="icon-btn">
+      <i data-lucide="bell"></i>
+    </button>
+
+    <div class="user-menu">
+      <img src="https://i.pravatar.cc/40" class="avatar" onclick="toggleMenu()">
+      <div id="dropdown" class="dropdown hidden">
+        <div class="dropdown-header">
+          <strong>{{ user.username }}</strong>
+          <small>admin@rt.local</small>
+        </div>
+        <div class="dropdown-divider"></div>
+        <button onclick="logout()" class="dropdown-item danger">
+          <i data-lucide="log-out"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="table-card">
+
+  <div class="table-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+    <input type="text" placeholder="Cari Iuran..." id="searchBox" class="search-box">
+   <button class="btn-primary" onclick="openAdd()">
+  <i data-lucide="plus-circle"></i> Tambah Iuran
+</button>
+  </div>
+
+  <table class="modern-table">
+  <thead>
+  <tr>
+    <th>Tanggal</th>
+    <th>Total</th>
+    <th>Keterangan</th>
+    <th>Kader</th>
+    <th style="text-align:center;">Aksi</th>
+  </tr>
+</thead>
+<tbody id="iuranTable"></tbody>
+  </table>
+
+</div>
+<div class="pagination" id="pagination"></div>
+
+
+<div id="addPanel" class="side-panel edit">
+  <div class="panel-header">
+    <span>Tambah Iuran</span>
+    <button onclick="closeAdd()">✕</button>
+  </div>
+
+  <div class="form modern-form">
+
+    <div class="form-group">
+      <label>Tanggal</label>
+      <input type="date" id="addTanggal">
+    </div>
+
+    <div class="form-group">
+      <label>Total</label>
+      <input id="addTotal" type="number" placeholder="Masukkan total">
+    </div>
+
+    <div class="form-group">
+      <label>Keterangan</label>
+      <input id="addKeterangan" placeholder="Contoh: Iuran April">
+    </div>
+
+    <div class="form-group">
+      <label>Kader</label>
+      <input id="addKader" placeholder="Nama kader">
+    </div>
+
+    <button class="save-btn" onclick="saveAdd()">
+      <i data-lucide="save"></i>
+      Simpan
+    </button>
+
+  </div>
+</div>
+<div id="notif" class="notif"></div>
+
+<div id="confirmBox" class="confirm-box">
+  <div class="confirm-content">
+    <h3>Konfirmasi</h3>
+    <p id="confirmText">Yakin mau hapus?</p>
+
+    <div class="confirm-actions">
+      <button onclick="closeConfirm()" class="btn-cancel">Batal</button>
+     <button id="confirmDeleteBtn" class="btn-delete-modal">Hapus</button>
+    </div>
+  </div>
+</div>
+<div id="loading" class="loading">Loading...</div>
+
+</main>
+</div>
+
+<script src="/static/assets/js/index.js"></script>
+<script>
+lucide.createIcons();
+
+(async function () {
+    const res = await fetch("/api/me", { credentials: "include" });
+    if (!res.ok) window.location.href = "/cms";
+})();
+
+function toggleMenu() {
+  document.getElementById("dropdown").classList.toggle("hidden");
+}
+
+document.addEventListener("click", function (e) {
+  const menu = document.querySelector(".user-menu");
+  if (!menu.contains(e.target)) {
+    document.getElementById("dropdown").classList.add("hidden");
+  }
+});
+
+async function logout() {
+  await fetch("/api/logout", { method: "POST", credentials: "include" });
+  window.location.href = "/cms";
+}
+
+let allData = [];
+let filteredData = [];
+let selectedId = null;
+let currentPage = 1;
+const perPage = 10;
+
+async function loadIuran() {
+  try {
+    const res = await fetch("/api/iuran", { credentials: "include" });
+    const data = await res.json();
+    allData = data;
+    filteredData = data;
+    renderTable();
+  } catch {
+    showNotif("Gagal load iuran", "error");
+  }
+}
+
+function renderTable() {
+  const table = document.getElementById("iuranTable");
+  table.innerHTML = "";
+
+  const totalPages = Math.ceil(filteredData.length / perPage);
+  const start = (currentPage - 1) * perPage;
+  const end = start + perPage;
+  const paginated = filteredData.slice(start, end);
+
+  paginated.forEach(i => {
+    table.innerHTML += `
+      <tr class="row-hover">
+        <td>${i.tanggal}</td>
+        <td><strong>Rp ${Number(i.total).toLocaleString()}</strong></td>
+        <td>${i.keterangan || '-'}</td>
+        <td>${i.kader}</td>
+        <td style="text-align:center;">
+          <button class="btn-delete" onclick="deleteIuran(${i.id})">
+            <i data-lucide="trash"></i>
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+
+  renderPagination(totalPages);
+  lucide.createIcons();
+}
+
+function renderPagination(totalPages) {
+  const container = document.getElementById("pagination");
+  container.innerHTML = "";
+
+  for (let i = 1; i <= totalPages; i++) {
+    container.innerHTML += `
+      <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+        ${i}
+      </button>
+    `;
+  }
+}
+
+function changePage(page) {
+  currentPage = page;
+  renderTable();
+}
+
+document.getElementById("searchBox").addEventListener("input", function () {
+  const val = this.value.toLowerCase();
+  currentPage = 1;
+
+  filteredData = allData.filter(i =>
+    (i.keterangan || '').toLowerCase().includes(val) ||
+    (i.kader || '').toLowerCase().includes(val)
+  );
+
+  renderTable();
+});
+
+async function deleteIuran(id) {
+  selectedId = id;
+  document.getElementById("confirmText").textContent = "Yakin mau hapus data ini?";
+  document.getElementById("confirmBox").classList.add("show");
+}
+
+function closeConfirm() {
+  document.getElementById("confirmBox").classList.remove("show");
+}
+
+document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+  if (!selectedId) return;
+
+  try {
+    const res = await fetch(`/api/iuran/${selectedId}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    showNotif(data.message, res.ok ? "success" : "error");
+
+    if (res.ok) loadIuran();
+
+  } catch {
+    showNotif("Gagal hapus data", "error");
+  }
+
+  closeConfirm();
+});
+
+function showNotif(message, type) {
+  const notif = document.getElementById("notif");
+
+  notif.textContent = message;
+  notif.classList.remove("success", "error");
+  notif.classList.add("show");
+
+  if (type === "success") notif.classList.add("success");
+  else notif.classList.add("error");
+
+  setTimeout(() => notif.classList.remove("show"), 3000);
+}
+
+function openAdd() {
+  document.getElementById("addPanel").classList.add("active");
+  document.getElementById("addTanggal").value = "";
+  document.getElementById("addTotal").value = "";
+  document.getElementById("addKeterangan").value = "";
+  document.getElementById("addKader").value = "";
+}
+
+function closeAdd() {
+  document.getElementById("addPanel").classList.remove("active");
+}
+
+async function saveAdd() {
+  const btn = document.querySelector("#addPanel .save-btn");
+  const originalText = btn.innerHTML;
+
+  btn.innerHTML = "Menyimpan...";
+  btn.disabled = true;
+
+  try {
+    const formData = new FormData();
+    formData.append("tanggal", document.getElementById("addTanggal").value);
+    formData.append("total", document.getElementById("addTotal").value);
+    formData.append("keterangan", document.getElementById("addKeterangan").value);
+    formData.append("kader", document.getElementById("addKader").value);
+
+    const res = await fetch("/api/iuran", {
+      method: "POST",
+      body: formData,
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    showNotif(data.message, res.ok ? "success" : "error");
+
+    if (res.ok) {
+      closeAdd();
+      loadIuran();
+    }
+
+  } catch {
+    showNotif("Terjadi kesalahan", "error");
+  } finally {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }
+}
+
+const addPanel = document.getElementById("addPanel");
+
+document.addEventListener("click", function(e) {
+  if (
+    addPanel.classList.contains("active") &&
+    !addPanel.contains(e.target) &&
+    !e.target.closest(".btn-primary")
+  ) {
+    addPanel.classList.remove("active");
+  }
+});
+
+loadIuran();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard RT Premium</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="/static/assets/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/static/logo/icon.png">
+<style>
+.grid-2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-left h2 {
+  margin-top: 5px;
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--primary);
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.activity-item i {
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #e5e7eb;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 200px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.hidden {
+  display: none;
+}
+
+.dropdown-header {
+  padding: 12px;
+}
+
+.dropdown-header strong {
+  display: block;
+}
+
+.dropdown-header small {
+  color: #6b7280;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #eee;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item.danger {
+  color: #ef4444;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+
+  <div class="top">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="/static/logo/icon.png">
+      </div>
+    </div>
+    <a href="/dashboard" style="text-decoration: none; color: inherit;">
+    <div class="menu">
+      <div class="menu-item active">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </div>
+    </div>
+    </a>
+
+    <a href="/warga" style="text-decoration: none; color: inherit;">
+      <div class="menu-item">
+        <i data-lucide="users"></i>
+        <span>Warga</span>
+      </div>
+    </a>
+    <a href="/iuran" style="text-decoration: none; color: inherit;">
+    <div class="menu-item">
+      <i data-lucide="wallet"></i>
+      <span>Iuran</span>
+    </div>
+  </a>
+
+    <div class="menu-item">
+      <i data-lucide="file-text"></i>
+      <span>Laporan</span>
+    </div>
+  </div>
+  <hr style="border: none; border-top: 1px solid #ddd; margin: 15px 0;">
+
+<a href="/akun" style="text-decoration: none; color: inherit;">
+  <div class="menu-item">
+    <i data-lucide="user"></i>
+    <span>Akun</span>
+  </div>
+</a>
+
+<div class="sidebar-footer">
+  <span>RT Digital 2026</span>
+</div>
+
+</aside>
+
+<main class="main">
+
+<div class="header">
+
+  <div class="header-left">
+    <button id="toggleSidebar" class="toggle-btn">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <h2 class="page-title">Dashboard</h2>
+  </div>
+
+  <div class="header-right">
+    <button class="icon-btn">
+      <i data-lucide="bell"></i>
+    </button>
+
+    <div class="user-menu">
+      <img src="https://i.pravatar.cc/40" class="avatar" onclick="toggleMenu()">
+
+      <div id="dropdown" class="dropdown hidden">
+        <div class="dropdown-header">
+          <strong>{{ user.username }}</strong>
+          <small>admin@rt.local</small>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <button onclick="logout()" class="dropdown-item danger">
+          <i data-lucide="log-out"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="hero" style="background: linear-gradient(135deg,#1b4332,#2d6a4f); color:white;">
+  <h2>Dashboard RT Digital</h2>
+  <p>Semua data warga & iuran dalam satu sistem modern</p>
+</div>
+
+<div class="cards">
+
+  <div class="card stat-card">
+    <div class="stat-left">
+      <h4>Total Warga</h4>
+      <h2>120</h2>
+      <span class="badge">+5 bulan ini</span>
+    </div>
+    <div class="stat-icon">
+      <i data-lucide="users"></i>
+    </div>
+  </div>
+
+  <div class="card stat-card">
+    <div class="stat-left">
+      <h4>Iuran Masuk</h4>
+      <h2>Rp 5.2jt</h2>
+      <span class="badge">Stabil</span>
+    </div>
+    <div class="stat-icon">
+      <i data-lucide="wallet"></i>
+    </div>
+  </div>
+
+  <div class="card stat-card">
+    <div class="stat-left">
+      <h4>Laporan</h4>
+      <h2>12</h2>
+      <span class="badge">Butuh tindak</span>
+    </div>
+    <div class="stat-icon">
+      <i data-lucide="alert-circle"></i>
+    </div>
+  </div>
+
+</div>
+
+<div class="grid-2">
+
+  <div class="table">
+    <h3>Transaksi Terbaru</h3>
+    <table>
+      <tr>
+        <td>Budi</td>
+        <td>Rp 50.000</td>
+        <td><span class="status success">Lunas</span></td>
+      </tr>
+      <tr>
+        <td>Andi</td>
+        <td>Rp 50.000</td>
+        <td><span class="status warning">Pending</span></td>
+      </tr>
+      <tr>
+        <td>Siti</td>
+        <td>Rp 50.000</td>
+        <td><span class="status danger">Belum</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:20px;">
+
+    <div class="card">
+      <h4>Progress Iuran Bulan Ini</h4>
+      <h2>75%</h2>
+      <div class="progress">
+        <div style="width:75%"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Aktivitas Terbaru</h4>
+
+      <div class="activity">
+        <div class="activity-item">
+          <i data-lucide="user-plus"></i>
+          <div>
+            <strong>Warga baru ditambahkan</strong>
+            <div class="badge">2 jam lalu</div>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <i data-lucide="wallet"></i>
+          <div>
+            <strong>Iuran dibayar</strong>
+            <div class="badge">5 jam lalu</div>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <i data-lucide="file-text"></i>
+          <div>
+            <strong>Laporan dibuat</strong>
+            <div class="badge">Kemarin</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</main>
+</div>
+
+<script src="/static/assets/js/index.js"></script>
+
+<script>
+lucide.createIcons();
+
+(async function () {
+    const res = await fetch("/api/me", {
+        credentials: "include"
+    });
+
+    if (!res.ok) {
+        window.location.href = "/cms";
+    }
+})();
+
+function toggleMenu() {
+  document.getElementById("dropdown").classList.toggle("hidden");
+}
+
+document.addEventListener("click", function (e) {
+  const menu = document.querySelector(".user-menu");
+  if (!menu.contains(e.target)) {
+    document.getElementById("dropdown").classList.add("hidden");
+  }
+});
+
+async function logout() {
+  await fetch("/api/logout", {
+    method: "POST",
+    credentials: "include"
+  });
+
+  window.location.href = "/cms";
+}
+</script>
+
+</body>
+</html>
